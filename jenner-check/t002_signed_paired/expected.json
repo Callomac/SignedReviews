@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T21:02:02.224943Z",
+  "_captured_run_id": "r_bd524b8a2b3d433d8c2737bf979186f8",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.SIGNED_PAIRED has 60 observations and 24 variables.",
+    "NOTE: The data set WORK.AUTHORSUGGESTED has 32 observations and 25 variables.",
+    "NOTE: The data set WORK.AUTHORSUGGESTED has 32 observations and 25 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

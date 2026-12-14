@@ -1,0 +1,1043 @@
+                                                   The Jenner System               21:01 Monday, December 14, 2026     1
+
+-------------------------------------------------- RevSex=F Year=2013 --------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.3333333
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=F Year=2014 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         1.0000000
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=F Year=2015 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.1666667
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=F Year=2016 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2000000
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=F Year=2017 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.6666667
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=F Year=2018 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.3333333
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=M Year=2013 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.7500000
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=M Year=2014 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2727273
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=M Year=2015 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.4000000
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=M Year=2016 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.7142857
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=M Year=2017 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2500000
+                                                      ------------
+
+
+-------------------------------------------------- RevSex=M Year=2018 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2000000
+                                                      ------------
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     2
+
+------------------------------------------------------- RevSex=F -------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : signed
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 0.4500000       0.1315858
+                                              ----------------------------
+
+
+------------------------------------------------------- RevSex=M -------------------------------------------------------
+
+                                               Analysis Variable : signed
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 0.4311688       0.0990193
+                                              ----------------------------
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     3
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.SIGNED_A   
+                                      Response Variable          Signed          
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        65
+                                         Number of Observations Used        65
+
+                                                    Response Profile            
+                                           Probability modeled is Signed='1'    
+
+                                        Ordered Value  Signed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      26
+                                                    2  0                      39
+
+                                                Class Level Information       
+
+                                                              Design Variables
+                                          Class     Value                     
+                                          --------  --------  ----------------
+                                          RevSex    F                        1
+                                                    M                       -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                89.492                    91.689
+                                  SC                 91.666                    98.212
+                                  -2 Log L           87.492                    85.689
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      1.8028         2      0.4060
+                                   Score                 1.7815         2      0.4103
+                                   Wald                  1.7470         2      0.4175
+
+                                              Type 3 Analysis of Effects           
+
+                                    Effect          DF  Wald Chi-Square  Pr > ChiSq
+                                    --------  --------  ---------------  ----------
+                                    Year             1           1.1981      0.2737
+                                    RevSex           1           0.4118      0.5211
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  ---------  --------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1     349.1           319.4           1.1948      0.2744
+                  Year                        1   -0.1735          0.1585           1.1981      0.2737
+                  RevSex     F                1   -0.1800          0.2805           0.4118      0.5211
+
+                                                 Odds Ratio Estimates                   
+
+                                                              95% Wald Confidence Limits
+                               Effect         Point Estimate                            
+                               -------------  --------------  ------------  ------------
+                               Year                    0.841         0.616         1.147
+                               RevSex F vs M           0.698         0.232         2.095
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      56.6  Somers' D     0.214
+                             Percent Discordant      35.2  Gamma         0.233
+                             Percent Tied             8.2  Tau-a         0.104
+                             Pairs                   1014  c             0.607
+
+                                                 Contrast Test Results              
+
+                                   Contrast          DF  Wald Chi-Square  Pr > ChiSq
+                                   ----------  --------  ---------------  ----------
+                                   EarlyVLate         1           1.1981      0.2737
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     4
+
+-------------------------------------------------- Salute= Year=2013 ---------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         1.0000000
+                                                      ------------
+
+
+-------------------------------------------------- Salute= Year=2016 ---------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         1.0000000
+                                                      ------------
+
+
+-------------------------------------------------- Salute= Year=2017 ---------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.5000000
+                                                      ------------
+
+
+-------------------------------------------------- Salute= Year=2018 ---------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.0000000
+                                                      ------------
+
+
+------------------------------------------------- Salute=Dr Year=2013 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2500000
+                                                      ------------
+
+
+------------------------------------------------- Salute=Dr Year=2014 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.6000000
+                                                      ------------
+
+
+------------------------------------------------- Salute=Dr Year=2015 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2000000
+                                                      ------------
+
+
+------------------------------------------------- Salute=Dr Year=2016 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.5000000
+                                                      ------------
+
+
+------------------------------------------------- Salute=Dr Year=2017 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.2000000
+                                                      ------------
+
+
+------------------------------------------------- Salute=Dr Year=2018 --------------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.3333333
+                                                      ------------
+
+
+---------------------------------------------- Salute=Professo Year=2013 -----------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         1.0000000
+                                                      ------------
+
+
+---------------------------------------------- Salute=Professo Year=2014 -----------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.0000000
+                                                      ------------
+
+
+---------------------------------------------- Salute=Professo Year=2015 -----------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.7500000
+                                                      ------------
+
+
+---------------------------------------------- Salute=Professo Year=2016 -----------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         0.5000000
+                                                      ------------
+
+
+---------------------------------------------- Salute=Professo Year=2017 -----------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         1.0000000
+                                                      ------------
+
+
+---------------------------------------------- Salute=Professo Year=2018 -----------------------------------------------
+
+                                               Analysis Variable : Signed
+
+                                                              Mean
+                                                      ------------
+                                                         1.0000000
+                                                      ------------
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     5
+
+------------------------------------------------------- Salute= --------------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                               Analysis Variable : signed
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 0.6250000       0.2393568
+                                              ----------------------------
+
+
+------------------------------------------------------ Salute=Dr -------------------------------------------------------
+
+                                               Analysis Variable : signed
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 0.3472222       0.0683695
+                                              ----------------------------
+
+
+--------------------------------------------------- Salute=Professo ----------------------------------------------------
+
+                                               Analysis Variable : signed
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 0.7083333       0.1635118
+                                              ----------------------------
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     6
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                
+
+                                   Data Set                   WORK.SIGNED_PROF_V_DOC
+                                   Response Variable          Signed                
+                                   Number of Response Levels  2                     
+                                   Model                      binary logit          
+                                   Optimization Technique     Fisher's scoring      
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        43
+
+                                                    Response Profile            
+                                           Probability modeled is Signed='1'    
+
+                                        Ordered Value  Signed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      18
+                                                    2  0                      25
+
+                                                Class Level Information       
+
+                                                              Design Variables
+                                          Class     Value                     
+                                          --------  --------  ----------------
+                                          Salute    Dr                       1
+                                                    Professo                -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                60.466                    62.444
+                                  SC                 62.227                    67.728
+                                  -2 Log L           58.466                    56.444
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      2.0216         2      0.3639
+                                   Score                 2.0297         2      0.3625
+                                   Wald                  1.9788         2      0.3718
+
+                                              Type 3 Analysis of Effects           
+
+                                    Effect          DF  Wald Chi-Square  Pr > ChiSq
+                                    --------  --------  ---------------  ----------
+                                    Year             1           0.0397      0.8420
+                                    Salute           1           1.9657      0.1609
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  ---------  --------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1  -78.8925           394.9           0.0399      0.8417
+                  Year                        1    0.0391          0.1960           0.0397      0.8420
+                  Salute     Dr               1   -0.4794          0.3419           1.9657      0.1609
+
+                                                 Odds Ratio Estimates                       
+
+                                                                  95% Wald Confidence Limits
+                           Effect                 Point Estimate                            
+                           ---------------------  --------------  ------------  ------------
+                           Year                            1.040         0.708         1.527
+                           Salute Dr vs Professo           0.383         0.100         1.465
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      56.4  Somers' D     0.202
+                             Percent Discordant      36.2  Gamma         0.218
+                             Percent Tied             7.3  Tau-a         0.101
+                             Pairs                    450  c             0.601
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     7
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                
+
+                                   Data Set                   WORK.SIGNED_PROF_V_DOC
+                                   Response Variable          Signed                
+                                   Number of Response Levels  2                     
+                                   Model                      binary logit          
+                                   Optimization Technique     Fisher's scoring      
+
+                                         Number of Observations Read        52
+                                         Number of Observations Used        30
+
+                                                    Response Profile            
+                                           Probability modeled is Signed='1'    
+
+                                        Ordered Value  Signed    Total Frequency
+                                        -------------  --------  ---------------
+                                                    1  1                      13
+                                                    2  0                      17
+
+                                                Class Level Information       
+
+                                                              Design Variables
+                                          Class     Value                     
+                                          --------  --------  ----------------
+                                          Salute    Dr                       1
+                                                    Professo                -1
+                                          RevSex    F                        1
+                                                    M                       -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                43.054                    45.911
+                                  SC                 44.455                    51.515
+                                  -2 Log L           41.054                    37.911
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      3.1432         3      0.3701
+                                   Score                 2.9822         3      0.3944
+                                   Wald                  2.7129         3      0.4380
+
+                                              Type 3 Analysis of Effects           
+
+                                    Effect          DF  Wald Chi-Square  Pr > ChiSq
+                                    --------  --------  ---------------  ----------
+                                    Year             1           0.6774      0.4105
+                                    Salute           1           1.8891      0.1693
+                                    RevSex           1           0.5840      0.4447
+
+                                        Analysis of Maximum Likelihood Estimates                      
+
+                  Parameter                  DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                  ---------  --------  --------  --------  --------------  ---------------  ----------
+                  Intercept                   1    -414.1           502.7           0.6785      0.4101
+                  Year                        1    0.2053          0.2495           0.6774      0.4105
+                  Salute     Dr               1   -0.5748          0.4182           1.8891      0.1693
+                  RevSex     F                1   -0.3812          0.4988           0.5840      0.4447
+
+                                                 Odds Ratio Estimates                       
+
+                                                                  95% Wald Confidence Limits
+                           Effect                 Point Estimate                            
+                           ---------------------  --------------  ------------  ------------
+                           Year                            1.228         0.753         2.002
+                           Salute Dr vs Professo           0.317         0.061         1.632
+                           RevSex F vs M                   0.467         0.066         3.296
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      66.5  Somers' D     0.367
+                             Percent Discordant      29.9  Gamma         0.380
+                             Percent Tied             3.6  Tau-a         0.186
+                             Pairs                    221  c             0.683
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     8
+
+-------------------------------------------------- Year=2013 Signed=0 --------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.2500000       0.3145291
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2013 Signed=1 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.8500000       0.1812654
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2014 Signed=0 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.6916667       0.2658487
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2014 Signed=1 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.4750000       0.3837860
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2015 Signed=0 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.6900000       0.3038457
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2015 Signed=1 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 1.9000000       0.2780887
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2016 Signed=0 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.4000000       0.2442189
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2016 Signed=1 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.4625000       0.3110681
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2017 Signed=0 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.6454545       0.2458246
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2017 Signed=1 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.8400000       0.2874022
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2018 Signed=0 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 2.5083333       0.2119385
+                                              ----------------------------
+
+
+-------------------------------------------------- Year=2018 Signed=1 --------------------------------------------------
+
+                                            Analysis Variable : ReviewScore
+
+                                                      Mean       Std Error
+                                              ----------------------------
+                                                 3.0250000       0.4190764
+                                              ----------------------------
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026     9
+
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              Signed           2  0 1     
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026    10
+
+                                                   The GLM Procedure
+                                            Dependent Variable: ReviewScore                    
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   2   0.12631900   0.06315950      0.10    0.9071
+                        Error                  93  60.18524350   0.64715316                    
+                        Corrected Total        95  60.31156250                                 
+
+                                    R-Square  Coeff Var  Root MSE  ReviewScore Mean
+                                    --------  ---------  --------  ----------------
+                                    0.002094   31.43183  0.804458          2.559375
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            Year             1  0.10608036   0.10608036      0.16    0.6865
+                            Signed           1  0.02023864   0.02023864      0.03    0.8600
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Year             1   0.11407266   0.11407266      0.18    0.6756
+                            Signed           1   0.02023864   0.02023864      0.03    0.8600
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026    11
+
+                                                   The GLM Procedure
+                                                  Least Squares Means            
+
+                                                 ReviewScore   Standard          
+                                       Signed         LSMEAN      Error  Pr > |t|
+                                       --------  -----------  ---------  --------
+                                       0           2.5483267  0.1031713    <.0001
+                                       1           2.5786306  0.1363715    <.0001
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026    12
+
+-------------------------------------------------- AtLeastOneSigned=0 --------------------------------------------------
+
+                                                  The MEANS Procedure
+
+                                 Variable                         Mean       Std Error
+                                 -----------------------------------------------------
+                                 meanRevisionInvited         0.5311869       0.0309838
+                                 meanRevOrResubInvited       0.6977273       0.0335365
+                                 -----------------------------------------------------
+
+
+-------------------------------------------------- AtLeastOneSigned=1 --------------------------------------------------
+
+                                 Variable                         Mean       Std Error
+                                 -----------------------------------------------------
+                                 meanRevisionInvited         0.5458333       0.0678284
+                                 meanRevOrResubInvited       0.6902778       0.0703963
+                                 -----------------------------------------------------
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026    13
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information               
+
+                                    Data Set                   WORK.ONELINEPERPAPER
+                                    Response Variable          RevisionInvited     
+                                    Number of Response Levels  2                   
+                                    Model                      binary logit        
+                                    Optimization Technique     Fisher's scoring    
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                   Response Profile                
+                                      Probability modeled is RevisionInvited='1'   
+
+                                    Ordered Value  RevisionInvited  Total Frequency
+                                    -------------  ---------------  ---------------
+                                                1  1                             50
+                                                2  0                             46
+
+                                                Class Level Information           
+
+                                                                  Design Variables
+                                      Class             Value                     
+                                      ----------------  --------  ----------------
+                                      AtLeastOneSigned  0                        1
+                                                        1                       -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               134.918                   138.855
+                                  SC                137.482                   146.548
+                                  -2 Log L          132.918                   132.855
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      0.0629         2      0.9691
+                                   Score                 0.0628         2      0.9691
+                                   Wald                  0.0628         2      0.9691
+
+                                              Type 3 Analysis of Effects               
+
+                                Effect                  DF  Wald Chi-Square  Pr > ChiSq
+                                ----------------  --------  ---------------  ----------
+                                Year                     1           0.0533      0.8174
+                                AtLeastOneSigned         1           0.0056      0.9403
+
+                                       Analysis of Maximum Likelihood Estimates                          
+
+              Parameter                         DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+              ----------------  --------  --------  --------  --------------  ---------------  ----------
+              Intercept                          1  -55.8832           242.3           0.0532      0.8176
+              Year                               1    0.0278          0.1202           0.0533      0.8174
+              AtLeastOneSigned  0                1    0.0160          0.2132           0.0056      0.9403
+
+                                                 Odds Ratio Estimates                        
+
+                                                                   95% Wald Confidence Limits
+                          Effect                   Point Estimate                            
+                          -----------------------  --------------  ------------  ------------
+                          Year                              1.028         0.812         1.301
+                          AtLeastOneSigned 0 vs 1           1.032         0.448         2.381
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      47.1  Somers' D     0.032
+                             Percent Discordant      43.9  Gamma         0.035
+                             Percent Tied             9.0  Tau-a         0.016
+                             Pairs                   2300  c             0.516
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026    14
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information               
+
+                                    Data Set                   WORK.ONELINEPERPAPER
+                                    Response Variable          RevisionInvited     
+                                    Number of Response Levels  2                   
+                                    Model                      binary logit        
+                                    Optimization Technique     Fisher's scoring    
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                   Response Profile                
+                                      Probability modeled is RevisionInvited='1'   
+
+                                    Ordered Value  RevisionInvited  Total Frequency
+                                    -------------  ---------------  ---------------
+                                                1  1                             50
+                                                2  0                             46
+
+                                                Class Level Information           
+
+                                                                  Design Variables
+                                      Class             Value                     
+                                      ----------------  --------  ----------------
+                                      AtLeastOneSigned  0                        1
+                                                        1                       -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               134.918                   136.748
+                                  SC                137.482                   147.006
+                                  -2 Log L          132.918                   128.748
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      4.1694         3      0.2437
+                                   Score                 4.1109         3      0.2497
+                                   Wald                  3.9900         3      0.2626
+
+                                              Type 3 Analysis of Effects               
+
+                                Effect                  DF  Wald Chi-Square  Pr > ChiSq
+                                ----------------  --------  ---------------  ----------
+                                Year                     1           0.0212      0.8844
+                                AtLeastOneSigned         1           0.0130      0.9091
+                                ReviewScore              1           3.9336      0.0473
+
+                                       Analysis of Maximum Likelihood Estimates                          
+
+              Parameter                         DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+              ----------------  --------  --------  --------  --------------  ---------------  ----------
+              Intercept                          1  -37.2973           247.6           0.0227      0.8802
+              Year                               1    0.0179          0.1228           0.0212      0.8844
+              AtLeastOneSigned  0                1    0.0249          0.2179           0.0130      0.9091
+              ReviewScore                        1    0.5342          0.2693           3.9336      0.0473
+
+                                                 Odds Ratio Estimates                        
+
+                                                                   95% Wald Confidence Limits
+                          Effect                   Point Estimate                            
+                          -----------------------  --------------  ------------  ------------
+                          Year                              1.018         0.800         1.295
+                          AtLeastOneSigned 0 vs 1           1.051         0.447         2.469
+                          ReviewScore                       1.706         1.006         2.892
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      61.5  Somers' D     0.233
+                             Percent Discordant      38.2  Gamma         0.234
+                             Percent Tied             0.3  Tau-a         0.118
+                             Pairs                   2300  c             0.617
+
+
+                                                   The Jenner System               21:01 Monday, December 14, 2026    15
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information               
+
+                                    Data Set                   WORK.ONELINEPERPAPER
+                                    Response Variable          RevOrResubInvited   
+                                    Number of Response Levels  2                   
+                                    Model                      binary logit        
+                                    Optimization Technique     Fisher's scoring    
+
+                                         Number of Observations Read        96
+                                         Number of Observations Used        96
+
+                                                   Response Profile                 
+                                     Probability modeled is RevOrResubInvited='1'   
+
+                                   Ordered Value  RevOrResubInvited  Total Frequency
+                                   -------------  -----------------  ---------------
+                                               1  1                               65
+                                               2  0                               31
+
+                                                Class Level Information           
+
+                                                                  Design Variables
+                                      Class             Value                     
+                                      ----------------  --------  ----------------
+                                      AtLeastOneSigned  0                        1
+                                                        1                       -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC               122.777                   126.676
+                                  SC                125.342                   134.369
+                                  -2 Log L          120.777                   120.676
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      0.1009         2      0.9508
+                                   Score                 0.1013         2      0.9506
+                                   Wald                  0.1013         2      0.9506
+
+                                              Type 3 Analysis of Effects               
+
+                                Effect                  DF  Wald Chi-Square  Pr > ChiSq
+                                ----------------  --------  ---------------  ----------
+                                Year                     1           0.0012      0.9729
+                                AtLeastOneSigned         1           0.0972      0.7553
+
+                                       Analysis of Maximum Likelihood Estimates                          
+
+              Parameter                         DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+              ----------------  --------  --------  --------  --------------  ---------------  ----------
+              Intercept                          1   -8.0853           259.0           0.0010      0.9751
+              Year                               1   0.00437          0.1285           0.0012      0.9729
+              AtLeastOneSigned  0                1    0.0706          0.2265           0.0972      0.7553
+
+                                                 Odds Ratio Estimates                        
+
+                                                                   95% Wald Confidence Limits
+                          Effect                   Point Estimate                            
+                          -----------------------  --------------  ------------  ------------
+                          Year                              1.004         0.781         1.292
+                          AtLeastOneSigned 0 vs 1           1.152         0.474         2.798
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      47.0  Somers' D     0.031
+                             Percent Discordant      43.9  Gamma         0.034
+                             Percent Tied             9.1  Tau-a         0.014
+                             Pairs                   2015  c             0.515
+

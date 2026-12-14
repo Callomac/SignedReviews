@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_signed_paired",
+  "source_file": "Signed_paired data.sas",
+  "source_blob_sha": "c0de04822dbca252f2c9f3d4e4add4774173825f",
+  "source_commit": "87aff665b1b5e455995a0ceecdc11dd3e93a36b9",
+  "notes": "Mock rows (60) in DATALINES; $ added to Salute_Unsigned/Salute_Signed in the input statement because the script compares them to character literals."
+}

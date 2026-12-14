@@ -1,0 +1,214 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* SAS code for the analysis in Fox, Charles (2021), Which peer reviewers voluntarily reveal their identity to authors? Insights into the consequences of open-identities peer review , Dryad, Dataset, https://doi.org/10.5061/dryad.8pk0p2np3 */
+4          /* This is for the large unpaired dataset */
+5
+6          data Signed;
+7          input Sort msID Year Signed RevSex$ ReviewScore RevisionInvited RevOrResubInvited
+8          	RevCountry$ DaysToReview Salute$;
+9          datalines;
+106        ;
+107        run;
+
+NOTE: The data set WORK.SIGNED has 96 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+108
+109        /* Does signing differ by Gender? */
+110        Data Signed_A; Set Signed;
+111        	If RevSex = '.' then delete;
+112        	If RevSex = ' ' then delete; run;
+
+NOTE: There were 96 observations read from the data set WORK.SIGNED.
+NOTE: The data set WORK.SIGNED_A has 65 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+113        proc sort data=signed_A; by RevSex year; run;
+NOTE: There were 65 observations read from the data set WORK.SIGNED_A.
+NOTE: The data set WORK.SIGNED_A has 65 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114        	proc means data=signed_A mean; /* Mean per year */
+115        		var Signed; by RevSex year; output out=SignedByYear mean=signed; run; /* mean averaged across years */
+NOTE: The data set WORK.SIGNEDBYYEAR has 12 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+116        		Proc means data=SignedByYear mean stderr; Var Signed; by RevSex; run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        	proc logistic descending data=signed_A;
+118        		class RevSex; model Signed = Year RevSex; /* Interaction deleted because it was non-significant*/
+119        			/* I included year as a continuous variable, but the results are largely unchaged if Year is treated as a class variable */
+120        		contrast 'EarlyVLate' year -1 -1 -1 1 1 1; run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121
+122        /* Does signing differ by salutation? */
+123        Data Signed_Prof_v_Doc; Set Signed;
+124        	If Salute = 'Mr' then delete; /* Deleting salutatiuons not consider. Sample sizes are low for these salutations and many are out of date (people become Dr or Professor after creating their accounts but before reviewing for the journal */
+125        	If Salute = 'Mrs' then delete;
+126        	If Salute = 'Mrs.' then delete;
+127        	If Salute = 'Miss' then delete;
+128        	If Salute = 'Ms' then delete;
+129        	If Salute = 'None' then delete;
+130        	If Salute = '.' then delete; run;
+
+NOTE: There were 96 observations read from the data set WORK.SIGNED.
+NOTE: The data set WORK.SIGNED_PROF_V_DOC has 52 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+131        proc sort data=Signed_Prof_v_Doc; by Salute year; run;
+NOTE: There were 52 observations read from the data set WORK.SIGNED_PROF_V_DOC.
+NOTE: The data set WORK.SIGNED_PROF_V_DOC has 52 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+132        	proc means data=Signed_Prof_v_Doc mean;
+133        		var Signed; by Salute year; output out=SignedByYearSalute mean=signed; run; /* Mean per year */
+NOTE: The data set WORK.SIGNEDBYYEARSALUTE has 16 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+134        		Proc means data=SignedByYearSalute mean stderr; Var Signed; by Salute; run; /* Mean averaged across years */
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+135        	proc logistic descending data=Signed_Prof_v_Doc; /* Do "Professors" sign more than "Dr" */
+136        		class Salute; model Signed = Year Salute; Run; /* Interaction ns and thus deleted */
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137        		proc logistic descending data=Signed_Prof_v_Doc; /* Does the salutation explain the gender difference */
+138        			class Salute RevSex; model Signed = Year Salute RevSex; Run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+139
+140        /* Does ReviewScore differ by signing? */
+141        proc sort data=signed; by Year Signed; run;
+NOTE: There were 96 observations read from the data set WORK.SIGNED.
+NOTE: The data set WORK.SIGNED has 96 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+142        	proc means data=Signed mean stderr;
+143        		var ReviewScore; by Year Signed; run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+144        	proc glm data=signed; /* ReviewScore is the mean of the reviewer scores given by all reviewers of a paper, so is a continuous varible, but not well behaved. This analysis is thus followed by a paired analysis, presented in the other SAS file (that included all paired analyses) */
+145        		class Signed;
+146        		model ReviewScore = Year Signed;
+147        			LSMeans Signed / stderr; Run;
+148
+149
+150        /* Does signing predict editor decisions? */
+151        proc sort data=signed; by msID year RevisionInvited RevOrResubInvited; run;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: There were 96 observations read from the data set WORK.SIGNED.
+NOTE: The data set WORK.SIGNED has 96 observations and 11 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+152        proc means data=Signed mean max noprint; /* condense data to one line per paper */
+153        		var Signed ReviewScore; by msID year RevisionInvited RevOrResubInvited;
+154        			/* mean signed = proportion signed; max = were any signed (yes = 1) */
+155        	Output out=OneLinePerPaper mean=ProportionSigned ReviewScore max=AtLeastOneSigned MaxReviewScore; run;
+NOTE: The data set WORK.ONELINEPERPAPER has 96 observations and 10 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+156        		proc sort data=OneLinePerPaper; by AtLeastOneSigned year; run;
+NOTE: There were 96 observations read from the data set WORK.ONELINEPERPAPER.
+NOTE: The data set WORK.ONELINEPERPAPER has 96 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+157        			proc means data=OneLinePerPaper mean noprint; /* Average per year */
+158        				var RevisionInvited RevOrResubInvited; by AtLeastOneSigned Year;
+159        				Output out=OneLinePerPaper1 mean=meanRevisionInvited meanRevOrResubInvited; run;
+NOTE: The data set WORK.ONELINEPERPAPER1 has 12 observations and 6 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+160        			proc means data=OneLinePerPaper1 mean stderr; /*Average across years */
+161        					var meanRevisionInvited meanRevOrResubInvited; by AtLeastOneSigned; run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+162        	proc logistic data=OneLinePerPaper descending; /* Does signed predict editor decisions? */
+163        		class AtLeastOneSigned; model RevisionInvited = Year AtLeastOneSigned; run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+164        		proc logistic data=OneLinePerPaper descending; /* Does signing predict editor decisions after accounting for review scores? */
+165        			class AtLeastOneSigned; model RevisionInvited = Year AtLeastOneSigned ReviewScore; run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+166        	proc logistic data=OneLinePerPaper descending;
+167        		class AtLeastOneSigned;
+168        		model RevOrResubInvited = Year AtLeastOneSigned; run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+169
+170        /* Three additional analysis sections have been deleted because the data (reviewer identities and locations) cannot be shared - they violate Dryad and IRB policies */
+171        /* The deleted sections were either calculating means or comparing among geographic regions, with models very similar to those presented above */
+172
