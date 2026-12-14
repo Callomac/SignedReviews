@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_signed_data",
+  "source_file": "Signed_data.sas",
+  "source_blob_sha": "e29c2fffd73ea7e15bf65bca8a9360fc3895704c",
+  "source_commit": "87aff665b1b5e455995a0ceecdc11dd3e93a36b9",
+  "notes": "Mock rows (96) in DATALINES for the input statement; RevisionOrResubInvited spelled RevOrResubInvited in the input statement to match later references; reviewer-ID section omitted (ReviewerID is not in the published data)."
+}

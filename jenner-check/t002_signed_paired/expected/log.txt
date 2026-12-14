@@ -1,0 +1,134 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* SAS code for the analysis in Fox, Charles (2021), Which peer reviewers voluntarily reveal their identity to authors? Insights into the consequences of open-identities peer review , Dryad, Dataset, https://doi.org/10.5061/dryad.8pk0p2np3 */
+4          /* This is for the dataset including paired data */
+5          /* Each row of the dataset is a single paper, with one set of columns for signed reviews and one set for unsighed reviews */
+6
+7          data Signed_Paired;
+8          input Year WordCount_UnSigned SuggestedRefs_UnSigned RevSex_UnSigned$ ReviewScore_UnSigned
+9          		DaysToReview_UnSigned SuggestedReviewer_Unsigned Salute_Unsigned$
+10         		WordCount_Signed SuggestedRefs_Signed RevSex_Signed$ ReviewScore_Signed DaysToReview_Signed
+11         		SuggestedReviewer_Signed Salute_Signed$
+12         		RevisionInvited RevisionOrResubInvited;
+13
+14         Wordcount_Diff = WordCount_Signed - WordCount_UnSigned;
+15         SuggestedRefs_Diff = SuggestedRefs_Signed - SuggestedRefs_UnSigned;
+16         ReviewScore_Diff = ReviewScore_Signed - ReviewScore_UnSigned;
+17         DaysToReview_Diff = DaysToReview_Signed - DaysToReview_UnSigned;
+18
+19         SuggestedAnyRefs_Signed = 0; SuggestedAnyRefs_UnSigned = 0;
+20         	If SuggestedRefs_Signed > 0 then SuggestedAnyRefs_Signed = 1;
+21         	If SuggestedRefs_UnSigned > 0 then SuggestedAnyRefs_UnSigned = 1;
+22         	SuggestedAnyRefs_Diff = SuggestedAnyRefs_Signed - SuggestedAnyRefs_UnSigned;
+23
+24         datalines;
+85         ;
+86         run;
+
+NOTE: The data set WORK.SIGNED_PAIRED has 60 observations and 24 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87
+88         proc univariate data=Signed_Paired; /* Non-parametric paired comparisons */
+89         	var Wordcount_Diff SuggestedAnyRefs_Diff SuggestedRefs_Diff ReviewScore_Diff DaysToReview_Diff;
+90         	run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+91         proc freq data=Signed_Paired; /* McNemar's test for author suggested reviewers as requested by reviewer*/;
+92         		tables SuggestedReviewer_Signed*SuggestedReviewer_UnSigned /agree expected norow nocol nopercent;
+93         		run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+94
+95         /* Paired comparison for author suggested reviewers */
+96         data AuthorSuggested; set Signed_Paired;
+97         	Suggested_Diff = SuggestedReviewer_Signed - SuggestedReviewer_Unsigned;
+98         	If Suggested_Diff = 0 then delete; /* Restrict dataset to just papers where there is one suggested and one non-suggested */
+99         	If Suggested_Diff = . then delete; run;
+
+NOTE: There were 60 observations read from the data set WORK.SIGNED_PAIRED.
+NOTE: The data set WORK.AUTHORSUGGESTED has 32 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100        	proc sort data=AuthorSuggested; by Suggested_Diff; run;
+NOTE: There were 32 observations read from the data set WORK.AUTHORSUGGESTED.
+NOTE: The data set WORK.AUTHORSUGGESTED has 32 observations and 25 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+101        	proc means data = AuthorSuggested mean;
+102        		var SuggestedReviewer_Signed SuggestedReviewer_Unsigned; run;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103        		proc univariate data=AuthorSuggested;
+104        			var SuggestedReviewer_Signed SuggestedReviewer_Unsigned Suggested_Diff; run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+105
+106        /* Paired analysis comparing salutations */
+107        Data Salute; set Signed_Paired;
+108        	Salute_Same = 0;
+109        		If Salute_Signed = Salute_Unsigned then Salute_Same = 1; /* limit comparison to only papers for which the salutations differ */
+110        		If Salute_Signed = 'None' then Salute_Same = .;
+111        		If Salute_Unsigned = 'None' then Salute_Same = .;
+112        		If Salute_Same = . then delete;
+113        		If Salute_Same = 1 then delete; run;
+
+NOTE: There were 60 observations read from the data set WORK.SIGNED_PAIRED.
+NOTE: The data set WORK.SALUTE has 23 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+114        	/* compare Dr vs Prof */ /* Dr = 0, Prof = 1 */
+115        	Data Salute2; set Salute;
+116        		If Salute_Signed = 'Other' then delete;
+117        		If Salute_Unsigned = 'Other' then delete;
+118        		If Salute_Signed = 'Professor' then Salutation_Signed = 1;
+119        		If Salute_Unsigned = 'Professor' then Salutation_UnSigned = 1;
+120        		If Salute_Signed = 'Dr' then Salutation_Signed = 0;
+121        		If Salute_Unsigned = 'Dr' then Salutation_UnSigned = 0;
+122        		Salutation_Diff = Salutation_Signed - Salutation_Unsigned;
+123        		If Salutation_Diff = 0 then delete;
+124        		If Salutation_Diff = -1 then Salutation_Diff = 0;  run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      7 at 122:39
+
+NOTE: There were 23 observations read from the data set WORK.SALUTE.
+NOTE: The data set WORK.SALUTE2 has 7 observations and 28 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+125        	proc univariate data=Salute2; /* non-parametric comparison of slutations */
+126        		var Salutation_Diff;
+127        		run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
